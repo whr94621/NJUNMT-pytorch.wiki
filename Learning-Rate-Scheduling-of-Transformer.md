@@ -7,10 +7,12 @@ T2T now has two kinds of scheduling configuration: legacy configuration, which i
 
 ## Legacy Scheduling (Noam)
 The overall formular about legacy scheduling, or Noam, is
-![\text{lrate} = \text{ret} \text{opt\_corr} * \text{init\_lr}](https://latex.codecogs.com/svg.latex?x%3D%5Cfrac%7B-b%5Cpm%5Csqrt%7Bb%5E2-4ac%7D%7D%7B2a%7D)
+$$
+\text{lrate} = \text{ret} \text{opt\_corr} * \text{init\_lr}
+$$
 where $\text{init\_lr}$ is the initial learning rate, $\text{opt\_corr}$ a fixed value correlated to specific optimizer, and $\text{ret}$ a function of update steps.
 
-As we use Adam to train transformer, $\text{opt\_corr}$ is set to 0.002 in T2T. Noam computes \text{ret} in this way:
+As we use Adam to train transformer, $\text{opt\_corr}$ is set to 0.002 in T2T. Noam computes $\text{ret}$ in this way:
 $$
 ret = 5000.0 * d_{model}^{-0.5} * \min(t * \text{warmup\_steps}^{-1.5}, t ^{-0.5})
 $$
