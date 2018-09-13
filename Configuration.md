@@ -34,6 +34,7 @@ training_configs:
 | bleu_valid_batch_size | batch size when evaluating BLEU on dev set. Always measures as "samples" |
 | bleu_valid_max_steps | maximum decoding steps when decoding on dev set. |
 | bleu_valid_warmup | start to evaluate on dev set after N steps or epcoh. If $0 < N < 50$, N means number of epochs. Otherwise N means update steps. |
+| num_kept_checkpoints | maximum numbers to keep checkpoints |
 | bleu_valid_configs | configurations on how to compute BLEU. See \* for details|
 | dis_feq | print information on tensorboard every N steps |
 | save_freq | saving checkpoints every N steps |
@@ -54,4 +55,4 @@ bleu_valid_configs:
 | --- | --- |
 | bleu_script | possible choice: multi-bleu, multi-bleu-detok  |
 | lowercase | whether to lowercase translation |
-| postprocess | wheter to do post-processing on translation, including detokenzing and recasing  |
+| postprocess | whether to do post-processing on translation, including detokenzing and re-casing  |
