@@ -1,4 +1,26 @@
-We configure training with yaml file
+We configure an NMT training task with a YAML file. Totally configuration can be split into three parts: data configuration, model configuration, and training configuration.
+
+## Data Configuration
+The overview of the training configuration is like:
+``` YAML
+data_configs:
+  lang_pair:
+  train_data:
+  valid_data:
+  bleu_valid_reference:
+  vocabularies:
+  max_len:
+  num_refs:
+```
+| Option      |   Help    |
+| --- | --- |
+| lang_pair | Language directions of the translation model. It is the same format as the '--lang' option of sacrebleu (e.g. de-en). |
+| train_data | Source and target training data.|
+| valid_data | Source and target validation data. As this is used to compute loss, both files should be tokenized. |
+| bleu_valid_reference | Reference data to compute BLEU. |
+| vocabularies | See details below |
+| max_len | Maximum length of sentence. |
+| num_refs | Number of references. Default is 1. If the value is larger than 1 and bleu_valid_reference is 'xxx', the actual reference file should be xxx1, xxx2, ... |
 
 ## Training Configuration
 
@@ -55,4 +77,4 @@ bleu_valid_configs:
 | --- | --- |
 | bleu_script | possible choice: multi-bleu, multi-bleu-detok  |
 | lowercase | whether to lowercase translation |
-| postprocess | whether to do post-processing on translation, including detokenzing and re-casing  |
+| postprocess | whether to do post-processing on translation, including detokenizing and re-casing  |
