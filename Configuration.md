@@ -139,22 +139,22 @@ training_configs:
 | Option      |   Help    |
 | --- | --- |
 | seed | Randoom seed. |
-| max_epochs   | maximum training epochs. |
-| shuffle    |  whether to shuffle the whole data set after every epoch   |
-| use_bucket | whether using bucket. Bucket try to put sentences with similar lengths into a batch |
-| batching_key | the way to measure the size of a batch. Currently support "tokens" and "samples" |
-| batch_size | the size of a batch according to ```batching_key``` |
-| update_cycle | update parameters every N batches. Default is 1 |
-| valid_batch_size | batch size when evaluationg loss on dev set. Always measured as "samples" |
-| bleu_valid_batch_size | batch size when evaluating BLEU on dev set. Always measures as "samples" |
-| bleu_valid_warmup | start to evaluate on dev set after N steps or epoch. If $0 < N < 50$, N means number of epochs. Otherwise, N means update steps. |
-| bleu_valid_configs | configurations on how to compute BLEU. See \* for details|
-| dis_feq | print information on tensorboard every N steps |
-| save_freq | saving checkpoints every N steps |
-| num_kept_checkpoints | maximum numbers to keep checkpoints |
-| loss_valid_freq | evaluate loss on dev set every N steps |
-| bleu_valid_freq | evaluate BLEU on dev set every N steps |
-| early_stop_patience | stop training if N subsequence BLEU evaluation on dev set does not increase |
+| max_epochs   | Maximum training epochs. |
+| shuffle    |  Whether to shuffle the whole data set after every epoch   |
+| use_bucket | Whether using bucket. Bucket try to put sentences with similar lengths into a batch |
+| batching_key | The way to measure the size of a batch. Currently support "tokens" and "samples" |
+| batch_size | The size of a batch according to ```batching_key``` |
+| update_cycle | Update parameters every N batches. Default is 1 |
+| valid_batch_size | Batch size when evaluationg loss on dev set. Always measured as "samples" |
+| bleu_valid_batch_size | Batch size when evaluating BLEU on dev set. Always measures as "samples" |
+| bleu_valid_warmup | Start to evaluate on dev set after N steps or epoch. If $0 < N < 50$, N means number of epochs. Otherwise, N means update steps. |
+| bleu_valid_configs | Configurations on decoding and BLEU computation. See \* for details|
+| dis_feq | Print information on tensorboard every N steps |
+| save_freq | Saving checkpoints every N steps |
+| num_kept_checkpoints | Maximum numbers to keep checkpoints |
+| loss_valid_freq | Evaluate loss on dev set every N steps |
+| bleu_valid_freq | Evaluate BLEU on dev set every N steps |
+| early_stop_patience | Stop training if N subsequence BLEU evaluation on dev set does not increase |
 
 **\* bleu_valid_config**:
 
