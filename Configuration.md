@@ -38,7 +38,7 @@ each vocabulary item is configured like below:
 | type | Type of token. can be "word|bpe" |
 | dict_path| Path of the dictionary file. |
 | max_n_words | Maximum number of words to generate embedding. |
-| bpe_codes | Path to bpe model. Only work if the type is "bpe".If the type is "bpe" but does not give this option, it means all files are already segmented into bpe tokens.|
+| codes | Path to bpe model. Only work if the type is "bpe".If the type is "bpe" but does not give this option, it means all files are already segmented into bpe tokens.|
 
 ## Model Configuration
 
