@@ -106,7 +106,7 @@ model_configs:
 | n_heads | Number of heads |
 | d_innter_hid | Size of hidden layer in position-wise feedforward layer. | 
 | dropout | Dropout of all the layer. |
-| bridge_type | Method to feed initial state to decoder. Can be "zero"|"mlp" |
+| bridge_type | Method to feed initial state to the decoder. Can be "zero"|"mlp" |
 
 ## Training Configuration
 
@@ -147,27 +147,30 @@ training_configs:
 | update_cycle | update parameters every N batches. Default is 1 |
 | valid_batch_size | batch size when evaluationg loss on dev set. Always measured as "samples" |
 | bleu_valid_batch_size | batch size when evaluating BLEU on dev set. Always measures as "samples" |
-| bleu_valid_max_steps | maximum decoding steps when decoding on dev set. |
-| bleu_valid_warmup | start to evaluate on dev set after N steps or epcoh. If $0 < N < 50$, N means number of epochs. Otherwise N means update steps. |
-| bleu_valid_beam_size | Beam size when decoding on dev set. |
-| bleu_valid_alpha | Length penalty value when decoding on dev set. |
-| num_kept_checkpoints | maximum numbers to keep checkpoints |
+| bleu_valid_warmup | start to evaluate on dev set after N steps or epoch. If $0 < N < 50$, N means number of epochs. Otherwise, N means update steps. |
 | bleu_valid_configs | configurations on how to compute BLEU. See \* for details|
 | dis_feq | print information on tensorboard every N steps |
 | save_freq | saving checkpoints every N steps |
+| num_kept_checkpoints | maximum numbers to keep checkpoints |
 | loss_valid_freq | evaluate loss on dev set every N steps |
 | bleu_valid_freq | evaluate BLEU on dev set every N steps |
-| early_stop_patience | stop training if N subsequence BLEU evaluation on dev set do not increase |
+| early_stop_patience | stop training if N subsequence BLEU evaluation on dev set does not increase |
 
 **\* bleu_valid_config**:
 
 ``` YAML
 bleu_valid_configs:
+  max_steps:
+  beam_size:
+  alpha:
   sacrebleu_args:
   postprocess:
 ```
 
 | Option      |   Help    |
 | --- | --- |
+| max_steps | maximum decoding steps when decoding on dev set. |
+| beam_size | Beam size when decoding on dev set. |
+| alpha | Length penalty value when decoding on dev set. |
 | sacrebleu_args | Same as the arguments of ```sacrebleu``` command. For example '-tok none -lc' |
 | postprocess | whether to do post-processing on translation, including detokenizing and re-casing  |
